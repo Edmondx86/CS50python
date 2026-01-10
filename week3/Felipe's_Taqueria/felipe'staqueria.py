@@ -16,17 +16,18 @@ def main():
     order()
     
 def order():
+    total = 0
     while True:
         try: 
-            item = input("Item:")
+            item = input("Item:").strip()
             key = item.lower()
             if key in menu_map:
-                total =+ menu_map[key]
+                total += menu_map[key][1]
                 print(f"Total: ${total}")
             else:
                 print("The dish isn't on the menu!Please change another")
         except EOFError:
-             return total
+            print(f"\nFinal Total:${total}") 
+            return
             
-        
 main()
